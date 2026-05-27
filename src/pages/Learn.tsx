@@ -1,10 +1,11 @@
-
+import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Book, Camera, Video, Film, Star } from "lucide-react";
+import { Book, Camera, Video, Film, Star, Check } from "lucide-react";
+import { toast } from "sonner";
 
 const courses = [
   {
@@ -46,8 +47,16 @@ const courses = [
 ];
 
 const Learn = () => {
+  const [enrolledCourses, setEnrolledCourses] = useState<string[]>([]);
+
+  const handleEnroll = (title: string) => {
+    if (enrolledCourses.includes(title)) return;
+    setEnrolledCourses([...enrolledCourses, title]);
+    toast.success(`Successfully enrolled in "${title}"!`);
+  };
+
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-background text-foreground">
       <Navbar />
       <main className="flex-1">
         <section className="py-12 md:py-24">
@@ -60,33 +69,48 @@ const Learn = () => {
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {courses.map((course, index) => (
-                <Card key={index} className="film-card overflow-hidden">
-                  <CardHeader className="p-4 pb-0">
-                    <div className="mb-2 text-primary">
-                      {course.icon}
-                    </div>
-                    <CardTitle className="text-xl">{course.title}</CardTitle>
-                    <div className="flex gap-2 mt-2">
-                      <Badge variant="outline">{course.level}</Badge>
-                      <Badge variant="outline">{course.duration}</Badge>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="p-4">
-                    <CardDescription className="text-foreground/70 min-h-[80px]">
-                      {course.description}
-                    </CardDescription>
-                  </CardContent>
-                  <CardFooter className="p-4 pt-0 flex flex-col items-start gap-4">
-                    <div className="flex items-center gap-1 text-sm">
-                      <Star className="h-4 w-4 fill-primary text-primary" />
-                      <span>{course.rating}</span>
-                      <span className="text-muted-foreground">({course.students} students)</span>
-                    </div>
-                    <Button className="w-full">Enroll Now</Button>
-                  </CardFooter>
-                </Card>
-              ))}
+              {courses.map((course, index) => {
+                const isEnrolled = enrolledCourses.includes(course.title);
+                return (
+                  <Card key={index} className="film-card overflow-hidden">
+                    <CardHeader className="p-4 pb-0">
+                      <div className="mb-2 text-primary">
+                        {course.icon}
+                      </div>
+                      <CardTitle className="text-xl">{course.title}</CardTitle>
+                      <div className="flex gap-2 mt-2">
+                        <Badge variant="outline">{course.level}</Badge>
+                        <Badge variant="outline">{course.duration}</Badge>
+                      </div>
+                    </CardHeader>
+                    <CardContent className="p-4">
+                      <CardDescription className="text-foreground/70 min-h-[80px]">
+                        {course.description}
+                      </CardDescription>
+                    </CardContent>
+                    <CardFooter className="p-4 pt-0 flex flex-col items-start gap-4">
+                      <div className="flex items-center gap-1 text-sm">
+                        <Star className="h-4 w-4 fill-primary text-primary" />
+                        <span>{course.rating}</span>
+                        <span className="text-muted-foreground">({course.students} students)</span>
+                      </div>
+                      <Button 
+                        onClick={() => handleEnroll(course.title)}
+                        disabled={isEnrolled}
+                        className="w-full flex items-center justify-center gap-2"
+                      >
+                        {isEnrolled ? (
+                          <>
+                            <Check className="h-4 w-4" /> Enrolled
+                          </>
+                        ) : (
+                          "Enroll Now"
+                        )}
+                      </Button>
+                    </CardFooter>
+                  </Card>
+                );
+              })}
             </div>
             
             <div className="mt-16 text-center">

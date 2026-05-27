@@ -1,4 +1,3 @@
-
 import { Film } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -25,67 +24,56 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/learn" className="text-muted-foreground hover:text-primary transition-colors">
-                  Learn
+                <Link to="/features" className="text-muted-foreground hover:text-primary transition-colors">
+                  Features
                 </Link>
               </li>
               <li>
-                <Link to="/collaborate" className="text-muted-foreground hover:text-primary transition-colors">
-                  Collaborate
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <div className="space-y-4">
-            <h3 className="text-sm font-medium">Resources</h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link to="/articles" className="text-muted-foreground hover:text-primary transition-colors">
-                  Articles
-                </Link>
-              </li>
-              <li>
-                <Link to="/forums" className="text-muted-foreground hover:text-primary transition-colors">
-                  Forums
-                </Link>
-              </li>
-              <li>
-                <Link to="/support" className="text-muted-foreground hover:text-primary transition-colors">
-                  Support
+                <Link to="/pricing" className="text-muted-foreground hover:text-primary transition-colors">
+                  Pricing
                 </Link>
               </li>
             </ul>
           </div>
           <div className="space-y-4">
-            <h3 className="text-sm font-medium">Legal</h3>
+            <h3 className="text-sm font-medium">Community</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link to="/privacy" className="text-muted-foreground hover:text-primary transition-colors">
-                  Privacy
+                <Link to="/blog" className="text-muted-foreground hover:text-primary transition-colors">
+                  Blog
+                </Link>
+              </li>
+              <li>
+                <Link to="/events" className="text-muted-foreground hover:text-primary transition-colors">
+                  Events
+                </Link>
+              </li>
+              <li>
+                <Link to="/forum" className="text-muted-foreground hover:text-primary transition-colors">
+                  Forum
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div className="space-y-4">
+            <h3 className="text-sm font-medium">Support</h3>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link to="/help-center" className="text-muted-foreground hover:text-primary transition-colors">
+                  Help Center
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact-us" className="text-muted-foreground hover:text-primary transition-colors">
+                  Contact Us
                 </Link>
               </li>
               <li>
                 <Link to="/terms" className="text-muted-foreground hover:text-primary transition-colors">
-                  Terms
+                  Terms of Service
                 </Link>
               </li>
             </ul>
-          </div>
-        </div>
-        <div className="mt-8 border-t border-border/40 pt-8 flex flex-col md:flex-row justify-between">
-          <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} Film Forge Connect. All rights reserved.
-          </p>
-          <div className="mt-2 md:mt-0 flex gap-4">
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-              Twitter
-            </a>
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-              Instagram
-            </a>
-            <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-              YouTube
-            </a>
           </div>
         </div>
       </div>

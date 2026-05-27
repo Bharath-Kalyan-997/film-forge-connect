@@ -1,7 +1,8 @@
 {
-  "name": "vite_react_shadcn_ts",
+  "name": "film-forge-connect",
+  "version": "1.0.0",
+  "description": "Connecting filmmakers around the world to collaborate and learn.",
   "private": true,
-  "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
