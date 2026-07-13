@@ -1,49 +1,49 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 html {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   scroll-behavior: smooth;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Poppins', sans-serif;
 }
 
 @layer base {
   :root {
-    --background: 220 26% 12%;
-    --foreground: 48 54% 88%;
+    --background: 223 39% 7%; /* #0B0F19 */
+    --foreground: 0 0% 100%; /* White */
 
-    --card: 220 26% 16%;
-    --card-foreground: 48 54% 88%;
+    --card: 225 36% 13%; /* #151B2D */
+    --card-foreground: 226 12% 88%;
 
-    --popover: 220 26% 15%;
-    --popover-foreground: 48 54% 88%;
+    --popover: 223 39% 10%;
+    --popover-foreground: 0 0% 100%;
 
-    --primary: 47 65% 54%;
-    --primary-foreground: 220 26% 12%;
+    --primary: 244 100% 69%; /* #6C63FF */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 218 23% 20%;
-    --secondary-foreground: 48 54% 88%;
+    --secondary: 267 76% 63%; /* #9B5DE5 */
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 218 23% 20%;
-    --muted-foreground: 48 30% 68%;
+    --muted: 225 36% 18%;
+    --muted-foreground: 226 12% 74%; /* #B4B8C5 */
 
-    --accent: 47 65% 54%;
-    --accent-foreground: 220 26% 12%;
+    --accent: 186 100% 50%; /* #00E5FF */
+    --accent-foreground: 223 39% 7%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 48 54% 88%;
+    --destructive: 0 84% 60%; /* #EF4444 */
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 217 24% 25%;
-    --input: 217 24% 25%;
-    --ring: 47 65% 54%;
+    --border: 225 36% 20%;
+    --input: 225 36% 20%;
+    --ring: 244 100% 69%;
 
-    --radius: 0.75rem;
+    --radius: 1rem;
   }
 
   .light {
@@ -56,24 +56,24 @@ h1, h2, h3, h4, h5, h6 {
     --popover: 0 0% 100%;
     --popover-foreground: 224 71.4% 4%;
 
-    --primary: 47 70% 50%;
-    --primary-foreground: 220 26% 12%;
+    --primary: 244 100% 69%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 95%;
-    --secondary-foreground: 222 47% 11%;
+    --secondary: 267 76% 63%;
+    --secondary-foreground: 0 0% 100%;
 
     --muted: 210 40% 94%;
     --muted-foreground: 215 16% 45%;
 
-    --accent: 47 70% 50%;
-    --accent-foreground: 220 26% 12%;
+    --accent: 186 90% 40%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
 
     --border: 214 32% 90%;
     --input: 214 32% 90%;
-    --ring: 222 84% 5%;
+    --ring: 244 100% 69%;
   }
 }
 
@@ -85,58 +85,92 @@ h1, h2, h3, h4, h5, h6 {
   body {
     @apply bg-background text-foreground font-sans antialiased overflow-x-hidden;
     background-image: 
-      radial-gradient(at 0% 0%, hsla(253,16%,7%,0) 0, transparent 50%), 
-      radial-gradient(at 50% 0%, hsla(47,65%,54%,0.03) 0, transparent 50%), 
-      radial-gradient(at 100% 0%, hsla(225,39%,30%,0.05) 0, transparent 50%);
+      radial-gradient(at 0% 0%, hsla(244, 100%, 69%, 0.08) 0, transparent 40%), 
+      radial-gradient(at 100% 0%, hsla(267, 76%, 63%, 0.08) 0, transparent 40%),
+      radial-gradient(at 50% 50%, hsla(186, 100%, 50%, 0.03) 0, transparent 50%);
   }
 
-  /* Custom high-end scrollbar */
+  /* Custom premium scrollbar */
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
   }
   
   ::-webkit-scrollbar-track {
-    background: transparent;
+    background: rgba(11, 15, 25, 0.5);
+    backdrop-filter: blur(10px);
   }
   
   ::-webkit-scrollbar-thumb {
-    @apply bg-border/40 rounded-full hover:bg-primary/45 transition-colors;
+    background: rgba(108, 99, 255, 0.2);
+    border-radius: 99px;
+    border: 2px solid transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(108, 99, 255, 0.4);
   }
 }
 
-/* Premium micro-interactions & utilities */
+/* Glassmorphism Card (remapping existing film-card for backward compatibility) */
 .film-card {
-  @apply bg-card/65 backdrop-blur-md border border-border/40 rounded-2xl transition-all duration-300;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+  @apply bg-card/60 backdrop-blur-xl border border-border/40 rounded-2xl transition-all duration-300;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
 }
 
 .film-card:hover {
-  @apply border-primary/25 shadow-lg shadow-primary/5 -translate-y-0.5;
+  @apply border-primary/40 -translate-y-1 shadow-[0_0_20px_rgba(108,99,255,0.15)];
+}
+
+.untitled-card {
+  @apply bg-card/40 backdrop-blur-2xl border border-white/5 rounded-3xl transition-all duration-300;
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.3);
+}
+
+.untitled-card:hover {
+  @apply border-white/15 -translate-y-1 shadow-[0_20px_50px_rgba(0,0,0,0.4)];
 }
 
 .film-heading {
-  @apply font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80;
+  @apply font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground/90 to-muted-foreground;
 }
 
-/* Elegant pulse glow animations */
-@keyframes soft-glow {
+/* Ambient glow animations */
+@keyframes soft-glow-pulse {
   0%, 100% {
     opacity: 0.15;
-    transform: scale(1);
+    transform: scale(1) translate(0px, 0px);
   }
   50% {
-    opacity: 0.25;
-    transform: scale(1.05);
+    opacity: 0.3;
+    transform: scale(1.1) translate(10px, -10px);
   }
 }
 
 .glow-ambient {
   position: absolute;
-  width: 300px;
-  height: 300px;
+  width: 400px;
+  height: 400px;
   border-radius: 9999px;
-  filter: blur(80px);
+  filter: blur(120px);
   pointer-events: none;
-  animation: soft-glow 8s ease-in-out infinite;
+  animation: soft-glow-pulse 10s ease-in-out infinite;
 }
+
+.glow-primary {
+  background: radial-gradient(circle, rgba(108,99,255,0.4) 0%, rgba(0,0,0,0) 70%);
+}
+
+.glow-secondary {
+  background: radial-gradient(circle, rgba(155,93,229,0.3) 0%, rgba(0,0,0,0) 70%);
+}
+
+.glow-accent {
+  background: radial-gradient(circle, rgba(0,229,255,0.2) 0%, rgba(0,0,0,0) 70%);
+}
+
+/* Smooth scrollbar & visual effects */
+.custom-blur {
+  backdrop-filter: blur(20px);
+}
+

@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Button } from './ui/button';
 import { 
   Menu, X, Film, Sun, Moon, LogOut, Bell, Search, 
-  MessageSquare, Clock, User, Settings, Check, Trash2 
+  MessageSquare, Clock, User, Settings, Check, Trash2, Sparkles 
 } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { useTheme } from '../context/ThemeContext';
@@ -114,11 +114,11 @@ const Navbar = () => {
         {/* Logo */}
         <div className="flex items-center gap-2 shrink-0">
           <Link to="/" className="flex items-center gap-2 group">
-            <div className="bg-primary/10 p-1.5 rounded-lg group-hover:bg-primary/20 transition-all duration-300">
-              <Film className="h-6 w-6 text-primary group-hover:rotate-6 transition-transform" />
+            <div className="bg-gradient-to-tr from-primary to-secondary p-1.5 rounded-xl shadow-md shadow-primary/10 group-hover:scale-105 transition-transform duration-300">
+              <Sparkles className="h-5 w-5 text-white" />
             </div>
-            <span className="hidden sm:inline-block text-base font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary via-foreground to-foreground/80">
-              Film Forge
+            <span className="hidden sm:inline-block text-base font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-primary via-foreground to-accent tracking-tight">
+              Yet Untitled
             </span>
           </Link>
         </div>
@@ -128,14 +128,14 @@ const Navbar = () => {
           <div ref={searchRef} className="hidden md:flex flex-1 max-w-sm relative">
             <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Search directors, crew, topics..."
+              placeholder="Search creators, templates, gigs..."
               value={searchQuery}
               onChange={(e) => {
                 setSearchQuery(e.target.value);
                 setShowSearchResults(true);
               }}
               onFocus={() => setShowSearchResults(true)}
-              className="pl-9 h-9 text-xs bg-muted/30 focus-visible:ring-primary/60 border-border/50 rounded-full"
+              className="pl-9 h-9 text-xs bg-muted/40 focus-visible:ring-primary/60 border-white/5 rounded-full"
             />
 
             {showSearchResults && searchQuery.trim() && (
@@ -180,14 +180,17 @@ const Navbar = () => {
 
         {/* Desktop Navigation Links */}
         <nav className="hidden md:flex items-center gap-5 shrink-0">
-          <Link to="/" className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors">
-            Home
+          <Link to="/" className="text-sm font-semibold text-foreground/80 hover:text-primary transition-colors">
+            Feed
           </Link>
-          <Link to="/learn" className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors">
-            Learn
+          <Link to="/crew" className="text-sm font-semibold text-foreground/80 hover:text-primary transition-colors">
+            Crew Board
           </Link>
-          <Link to="/collaborate" className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors">
+          <Link to="/collaborate" className="text-sm font-semibold text-foreground/80 hover:text-primary transition-colors">
             Collaborate
+          </Link>
+          <Link to="/learn" className="text-sm font-semibold text-foreground/80 hover:text-primary transition-colors">
+            Marketplace
           </Link>
 
           {/* Theme switcher */}
@@ -300,7 +303,14 @@ const Navbar = () => {
                 {isProfileDropdownOpen && (
                   <div className="absolute right-0 mt-2 w-52 rounded-2xl shadow-xl bg-card border border-border/50 py-1.5 z-50 backdrop-blur-md animate-in fade-in duration-200">
                     <div className="px-4 py-2 border-b border-border/25 bg-muted/10">
-                      <p className="text-xs font-bold truncate text-foreground">{user.name}</p>
+                      <p className="text-xs font-bold truncate text-foreground flex items-center gap-1.5">
+                        {user.name}
+                        {user.isPro && (
+                          <span className="bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600 text-black font-extrabold text-[8px] px-1 py-0.5 rounded-sm uppercase tracking-wider">
+                            PRO
+                          </span>
+                        )}
+                      </p>
                       <p className="text-[10px] text-primary font-semibold truncate uppercase mt-0.5 tracking-wider">{user.role}</p>
                     </div>
                     
@@ -384,24 +394,31 @@ const Navbar = () => {
         <nav className="flex flex-col gap-3">
           <Link
             to="/"
-            className="text-base font-semibold py-2.5 border-b border-border/10 flex items-center gap-2 hover:text-primary"
+            className="text-base font-semibold py-2.5 border-b border-white/5 flex items-center gap-2 hover:text-primary"
             onClick={() => setIsMenuOpen(false)}
           >
-            Home
+            Feed
           </Link>
           <Link
-            to="/learn"
-            className="text-base font-semibold py-2.5 border-b border-border/10 flex items-center gap-2 hover:text-primary"
+            to="/crew"
+            className="text-base font-semibold py-2.5 border-b border-white/5 flex items-center gap-2 hover:text-primary"
             onClick={() => setIsMenuOpen(false)}
           >
-            Learn
+            Crew Board
           </Link>
           <Link
             to="/collaborate"
-            className="text-base font-semibold py-2.5 border-b border-border/10 flex items-center gap-2 hover:text-primary"
+            className="text-base font-semibold py-2.5 border-b border-white/5 flex items-center gap-2 hover:text-primary"
             onClick={() => setIsMenuOpen(false)}
           >
             Collaborate
+          </Link>
+          <Link
+            to="/learn"
+            className="text-base font-semibold py-2.5 border-b border-white/5 flex items-center gap-2 hover:text-primary"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Marketplace
           </Link>
 
           {user ? (
@@ -428,7 +445,14 @@ const Navbar = () => {
                   </AvatarFallback>
                 </Avatar>
                 <div className="min-w-0">
-                  <p className="text-xs font-bold truncate text-foreground">{user.name}</p>
+                  <p className="text-xs font-bold truncate text-foreground flex items-center gap-1.5">
+                    {user.name}
+                    {user.isPro && (
+                      <span className="bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600 text-black font-extrabold text-[8px] px-1 py-0.5 rounded-sm uppercase tracking-wider">
+                        PRO
+                      </span>
+                    )}
+                  </p>
                   <p className="text-[10px] text-muted-foreground truncate uppercase">{user.role}</p>
                 </div>
               </div>

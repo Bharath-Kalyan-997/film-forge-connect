@@ -12,6 +12,7 @@ import Learn from "./pages/Learn";
 import Collaborate from "./pages/Collaborate";
 import Profile from "./pages/Profile";
 import Messages from "./pages/Messages";
+import CrewCallout from "./pages/CrewCallout";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -31,6 +32,7 @@ const App = () => (
               <Route path="/collaborate" element={<ProtectedRoute><Collaborate /></ProtectedRoute>} />
               <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
               <Route path="/messages" element={<ProtectedRoute><Messages /></ProtectedRoute>} />
+              <Route path="/crew" element={<ProtectedRoute><CrewCallout /></ProtectedRoute>} />
               
               <Route path="*" element={<NotFound />} />
             </Routes>

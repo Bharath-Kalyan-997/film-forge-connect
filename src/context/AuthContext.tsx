@@ -8,11 +8,13 @@ export interface UserProfile {
   projects: number;
   bio: string;
   email: string;
+  isPro: boolean;
+  tier: 'starter' | 'pro' | 'recruiter';
 }
 
 interface AuthContextProps {
   user: UserProfile | null;
-  login: (name: string, role: string, bio: string, email: string) => void;
+  login: (name: string, role: string, bio: string, email: string, tier?: 'starter' | 'pro' | 'recruiter') => void;
   logout: () => void;
   updateUser: (updates: Partial<UserProfile>) => void;
 }
@@ -30,7 +32,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return stored ? JSON.parse(stored) : null;
   });
 
-  const login = (name: string, role: string, bio: string, email: string) => {
+  const login = (name: string, role: string, bio: string, email: string, tier: 'starter' | 'pro' | 'recruiter' = 'starter') => {
     const newUser: UserProfile = {
       name,
       role,
@@ -38,7 +40,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       connections: Math.floor(Math.random() * 200) + 10,
       projects: Math.floor(Math.random() * 10) + 1,
       bio: bio || 'Film enthusiast and creator.',
-      email
+      email,
+      isPro: tier !== 'starter',
+      tier
     };
     setUser(newUser);
     localStorage.setItem('film_forge_user', JSON.stringify(newUser));
