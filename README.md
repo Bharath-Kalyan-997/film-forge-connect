@@ -1,14 +1,14 @@
-# 🎬 Yet Untitled — Film Forge Connect
+# 🎬 Film Forge Connect
 
 > **A collaborative platform for independent filmmakers, crew, and creatives to connect, create, and collaborate.**
 
-![Yet Untitled Banner](https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1200&auto=format&fit=crop&q=80)
+![Film Forge Connect Banner](https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1200&auto=format&fit=crop&q=80)
 
 ---
 
 ## 🌟 Overview
 
-**Yet Untitled** is a full-stack creative workspace built for the independent film community. It brings together:
+**Film Forge Connect** is a full-stack creative workspace built for the independent film community. It brings together:
 
 - 🎭 **Crew Call Board** – Post and discover paid/deferred gigs for VFX artists, cinematographers, sound designers, and more
 - 🗂️ **Kanban Project Room** – A Notion-style task board to manage your film's production pipeline (Pre-Production → Production → Post → Done)
@@ -71,10 +71,10 @@ src/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/Bunny-tech-arch/Yet-Untitled.git
+git clone https://github.com/Bharath-Kalyan-997/film-forge-connect.git
 
 # 2. Navigate into the project
-cd Yet-Untitled
+cd film-forge-connect
 
 # 3. Install dependencies
 npm install
@@ -185,8 +185,8 @@ This project is licensed under the **MIT License** — see the [LICENSE](./LICEN
 
 ## 👤 Author
 
-**Bunny Tech Arch**  
-GitHub: [@Bunny-tech-arch](https://github.com/Bunny-tech-arch)
+**Bharath Kalyan**  
+GitHub: [@Bharath-Kalyan-997](https://github.com/Bharath-Kalyan-997)
 
 ---
 
