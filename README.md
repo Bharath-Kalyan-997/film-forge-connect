@@ -184,7 +184,7 @@ This project is licensed under the **MIT License** — see the [LICENSE](./LICEN
 ---
 
 ## 👤 Author
-
+**Rohan K
 **Bharath Kalyan**  
 GitHub: [@Bharath-Kalyan-997](https://github.com/Bharath-Kalyan-997)
 
